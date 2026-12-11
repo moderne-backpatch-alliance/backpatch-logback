@@ -1,0 +1,21 @@
+schema: osera-patch-evidence/0.1.0
+producer: moderne
+release: 1.5.38.1-backpatch-00001
+baseline: v1.5.38+backpatch.baseline
+fixes:
+  - cve: CVE-2026-19880
+    upstream_fix_url: https://github.com/qos-ch/logback/commit/638ffa7e7852478b605a91b3e91238ff26f8158c
+    advisory_url: https://nvd.nist.gov/vuln/detail/CVE-2026-19880
+    patch_commit_url: https://github.com/moderne-backpatch-alliance/backpatch-logback/commit/438b2d6
+    basis: backport
+    artifacts:
+      - ch.qos.logback:logback-classic
+    note: New in this release; ported onto 1.5.38; fixed at 1.5.38.1-backpatch-00001 (backpatch-logback@438b2d6).
+tests:
+  commit: 438b2d680d6dfd1c3066fc9f40dc4efd0d29272a
+  command: mvn -B -T1 -pl logback-core,logback-classic,logback-core-blackbox,logback-classic-blackbox -am -Dmaven.javadoc.skip=true -Dossindex.skip=true -Dmaven.test.failure.ignore=true clean verify
+  runtime: openjdk version 21 2023-09-19, Apache Maven 3.9.16
+  report: logback-classic-1.5.38.1-backpatch-00001-tests.zip
+  report_sha256: b4cd623db64d1c0f9ac05eeadd417da273f52339fdaa1f38280bb8a45762423a
+  result: pass
+  note: 1107 tests at the patch commit, 67 of them skipped by the suite, 0 failed, 0 errors. Built and tested on Zulu 21 (Central's 1.5.38 jars name Build-Jdk-Spec 21).
