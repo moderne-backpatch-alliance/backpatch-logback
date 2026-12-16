@@ -24,8 +24,8 @@ import ch.qos.logback.classic.net.mock.MockQueueConnectionFactory;
 import ch.qos.logback.classic.net.mock.MockQueueSender;
 import ch.qos.logback.classic.spi.ILoggingEvent;
 import ch.qos.logback.classic.spi.LoggingEvent;
-import ch.qos.logback.classic.util.MockInitialContext;
-import ch.qos.logback.classic.util.MockInitialContextFactory;
+import ch.qos.logback.core.testUtil.MockInitialContext;
+import ch.qos.logback.core.testUtil.MockInitialContextFactory;
 import ch.qos.logback.core.ContextBase;
 import ch.qos.logback.core.spi.PreSerializationTransformer;
 
