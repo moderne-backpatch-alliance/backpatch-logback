@@ -1,6 +1,6 @@
 schema: osera-patch-evidence/0.1.0
 producer: moderne
-release: 1.1.11.1-backpatch-00002
+release: 1.1.11.1-backpatch-00003
 baseline: v1.1.11+backpatch.baseline
 fixes:
   - cve: CVE-2017-5929
@@ -22,12 +22,21 @@ fixes:
       - ch.qos.logback:logback-core
       - ch.qos.logback:logback-classic
       - ch.qos.logback:logback-access
-    note: New in this release; ported onto 1.1.11; fixed at 1.1.11.1-backpatch-00002 (backpatch-logback@18be76b..fa3001d).
+    note: Carried from 1.1.11.1-backpatch-00002; ported onto 1.1.11; fixed at 1.1.11.1-backpatch-00002 (backpatch-logback@18be76b..fa3001d).
+  - cve: CVE-2023-6378
+    upstream_fix_url: https://github.com/qos-ch/logback/commit/bb095154be011267b64e37a1d401546e7cc2b7c3
+    advisory_url: https://nvd.nist.gov/vuln/detail/CVE-2023-6378
+    patch_commit_url: https://github.com/moderne-backpatch-alliance/backpatch-logback/commit/1d9006d
+    basis: backport
+    artifacts:
+      - ch.qos.logback:logback-core
+      - ch.qos.logback:logback-classic
+    note: New in this release; ported onto 1.1.11; fixed at 1.1.11.1-backpatch-00003 (backpatch-logback@1d9006d).
 tests:
-  commit: fa3001d38600acde2666c2d8d1a2065566e16fff
+  commit: 1d9006db0a26b30e4139313f69ca13e599e66e38
   command: mvn -B -T1 -pl logback-core,logback-classic,logback-access -am -Dmaven.test.failure.ignore=true clean test
   runtime: openjdk version 1.7.0_352, Apache Maven 3.8.6
-  report: logback-core-1.1.11.1-backpatch-00002-tests.zip
-  report_sha256: 5fc07d5f2004c443fb172a24499a1598290be2af457a7542962d984820814dbb
+  report: logback-core-1.1.11.1-backpatch-00003-tests.zip
+  report_sha256: 5650179e99ac2ceb39b1cd69be8fab3365b3acab959ae90812ba95d4c67db5da
   result: pass
-  note: 1037 tests at the patch commit, 24 of them skipped by the suite, 0 failed, 0 errors. Built and tested on Zulu 7u352 (Central's 1.1.11 jars name Build-Jdk 1.7.0_17, source and target 1.6).
+  note: 1039 tests at the patch commit, 24 of them skipped by the suite, 0 failed, 0 errors. Built and tested on Zulu 7u352 (Central's 1.1.11 jars name Build-Jdk 1.7.0_17, source and target 1.6).
