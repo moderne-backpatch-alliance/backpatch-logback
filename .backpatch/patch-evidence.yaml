@@ -1,6 +1,6 @@
 schema: osera-patch-evidence/0.1.0
 producer: moderne
-release: 1.1.11.1-backpatch-00003
+release: 1.1.11.1-backpatch-00004
 baseline: v1.1.11+backpatch.baseline
 fixes:
   - cve: CVE-2017-5929
@@ -31,12 +31,22 @@ fixes:
     artifacts:
       - ch.qos.logback:logback-core
       - ch.qos.logback:logback-classic
-    note: New in this release; ported onto 1.1.11; fixed at 1.1.11.1-backpatch-00003 (backpatch-logback@1d9006d).
+    note: Carried from 1.1.11.1-backpatch-00003; ported onto 1.1.11; fixed at 1.1.11.1-backpatch-00003 (backpatch-logback@1d9006d).
+  - cve: CVE-2024-12798
+    upstream_fix_url: https://github.com/qos-ch/logback/commit/c17e5883845e5bc4dec49b3fe74f744e0e574a2b
+    advisory_url: https://nvd.nist.gov/vuln/detail/CVE-2024-12798
+    patch_commit_url: https://github.com/moderne-backpatch-alliance/backpatch-logback/compare/8256b69~1...890039e
+    basis: adapted
+    artifacts:
+      - ch.qos.logback:logback-core
+      - ch.qos.logback:logback-classic
+      - ch.qos.logback:logback-access
+    note: New in this release; ported onto 1.1.11; fixed at 1.1.11.1-backpatch-00004 (backpatch-logback@8256b69..890039e).
 tests:
-  commit: 1d9006db0a26b30e4139313f69ca13e599e66e38
+  commit: 890039ef09fe369fbed01910f75ef3ad93aa8632
   command: mvn -B -T1 -pl logback-core,logback-classic,logback-access -am -Dmaven.test.failure.ignore=true clean test
   runtime: openjdk version 1.7.0_352, Apache Maven 3.8.6
-  report: logback-core-1.1.11.1-backpatch-00003-tests.zip
-  report_sha256: 5650179e99ac2ceb39b1cd69be8fab3365b3acab959ae90812ba95d4c67db5da
+  report: logback-core-1.1.11.1-backpatch-00004-tests.zip
+  report_sha256: 939c8ab6ef5d4c077e186dcb129c94f2faeb662bcf55239aa1e1a5602463c3a5
   result: pass
-  note: 1039 tests at the patch commit, 24 of them skipped by the suite, 0 failed, 0 errors. Built and tested on Zulu 7u352 (Central's 1.1.11 jars name Build-Jdk 1.7.0_17, source and target 1.6).
+  note: 1022 tests at the patch commit, 25 of them skipped by the suite, 0 failed, 0 errors. Built and tested on Zulu 7u352 (Central's 1.1.11 jars name Build-Jdk 1.7.0_17, source and target 1.6).
