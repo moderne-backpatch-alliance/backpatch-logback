@@ -1,6 +1,6 @@
 schema: osera-patch-evidence/0.1.0
 producer: moderne
-release: 1.1.11.1-backpatch-00006
+release: 1.1.11.1-backpatch-00007
 baseline: v1.1.11+backpatch.baseline
 fixes:
   - cve: CVE-2017-5929
@@ -57,12 +57,20 @@ fixes:
     basis: adapted
     artifacts:
       - ch.qos.logback:logback-core
-    note: New in this release; ported onto 1.1.11; fixed at 1.1.11.1-backpatch-00006 (backpatch-logback@dca4905).
+    note: Carried from 1.1.11.1-backpatch-00006; ported onto 1.1.11; fixed at 1.1.11.1-backpatch-00006 (backpatch-logback@dca4905).
+  - cve: CVE-2026-1225
+    upstream_fix_url: https://github.com/qos-ch/logback/commit/d28931f3b9ede954285cd22d44e029142bba52e6
+    advisory_url: https://nvd.nist.gov/vuln/detail/CVE-2026-1225
+    patch_commit_url: https://github.com/moderne-backpatch-alliance/backpatch-logback/commit/ad8cec8
+    basis: adapted
+    artifacts:
+      - ch.qos.logback:logback-core
+    note: New in this release; ported onto 1.1.11; fixed at 1.1.11.1-backpatch-00007 (backpatch-logback@ad8cec8).
 tests:
-  commit: dca490515ca33346c2911d7797d4c4f5b9a37b77
+  commit: ad8cec8b1784d054c9b7e1dccb581d9bcbd00400
   command: mvn -B -T1 -pl logback-core,logback-classic,logback-access -am -Dmaven.test.failure.ignore=true clean test
   runtime: openjdk version 1.7.0_352, Apache Maven 3.8.6
-  report: logback-core-1.1.11.1-backpatch-00006-tests.zip
-  report_sha256: a5b155151bbde39ce6875e708200d5d5a82deab789c4b687274eedd2f6a780d2
+  report: logback-core-1.1.11.1-backpatch-00007-tests.zip
+  report_sha256: e1a91c7cbf2739628e874089d0bc0b03d13ce386673005e8d0bc367a26e7bf14
   result: pass
-  note: 1024 tests at the patch commit, 25 of them skipped by the suite, 0 failed, 0 errors. Built and tested on Zulu 7u352 (Central's 1.1.11 jars name Build-Jdk 1.7.0_17, source and target 1.6).
+  note: 1025 tests at the patch commit, 25 of them skipped by the suite, 0 failed, 0 errors. Built and tested on Zulu 7u352 (Central's 1.1.11 jars name Build-Jdk 1.7.0_17, source and target 1.6).
