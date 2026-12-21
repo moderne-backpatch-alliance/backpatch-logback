@@ -22,6 +22,7 @@ import javax.xml.parsers.SAXParser;
 import javax.xml.parsers.SAXParserFactory;
 
 import ch.qos.logback.core.status.StatusChecker;
+import ch.qos.logback.core.util.StatusPrinter;
 import org.junit.Test;
 import org.xml.sax.Attributes;
 
@@ -61,15 +62,29 @@ public class SaxEventRecorderTest {
     }
 
     @Test
-    public void test1() throws Exception {
+    public void testEvent1() throws Exception {
+        System.out.println("test1");
         List<SaxEvent> seList = doTest("event1.xml");
+        StatusPrinter.print(context);
         assertTrue(statusChecker.getHighestLevel(0) == Status.INFO);
         // dump(seList);
         assertEquals(11, seList.size());
     }
 
+    @Test(timeout = 500)  // timeout in case attack is not prevented
+    public void testEventSSRF() throws Exception {
+        try {
+            List<SaxEvent> seList = doTest("event-ssrf.xml");
+            assertTrue(statusChecker.getHighestLevel(0) == Status.WARN);
+            statusChecker.assertContainsMatch(Status.WARN, "Document Type Declaration");
+            assertEquals(11, seList.size());
+        } finally {
+            StatusPrinter.print(context);
+        }
+    }
+
     @Test
-    public void test2() throws Exception {
+    public void testEventAmp() throws Exception {
         List<SaxEvent> seList = doTest("ampEvent.xml");
         StatusManager sm = context.getStatusManager();
         assertTrue(statusChecker.getHighestLevel(0) == Status.INFO);
@@ -81,7 +96,7 @@ public class SaxEventRecorderTest {
     }
 
     @Test
-    public void test3() throws Exception {
+    public void testInc() throws Exception {
         List<SaxEvent> seList = doTest("inc.xml");
         StatusManager sm = context.getStatusManager();
         assertTrue(statusChecker.getHighestLevel(0) == Status.INFO);

@@ -219,7 +219,8 @@ public class IncludeActionTest {
     @Test
     public void includeAsEntity() throws JoranException {
         tc.doConfigure(TOP_BY_ENTITY);
-        verifyConfig(new String[] { "EA", "EB" });  
+        // external entities resolve to white space (CVE-2024-12801)
+        verifyConfig(new String[] { });
     }
     
     void verifyConfig(String[] expected) {
