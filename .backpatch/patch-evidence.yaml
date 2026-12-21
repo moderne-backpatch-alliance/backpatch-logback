@@ -1,6 +1,6 @@
 schema: osera-patch-evidence/0.1.0
 producer: moderne
-release: 1.1.11.1-backpatch-00005
+release: 1.1.11.1-backpatch-00006
 baseline: v1.1.11+backpatch.baseline
 fixes:
   - cve: CVE-2017-5929
@@ -49,12 +49,20 @@ fixes:
     basis: adapted
     artifacts:
       - ch.qos.logback:logback-core
-    note: "New in this release; ported onto 1.1.11; fixed at 1.1.11.1-backpatch-00005 (backpatch-logback@43d911d). Affects you if your logback configuration file has a DOCTYPE that names an external DTD or declares an external entity, for example to pull in the content of another file. Logback no longer reads external DTDs or external entities while parsing a configuration file (CVE-2024-12801): each resolves to white space, as in upstream 1.3.15 and 1.5.13. Configuration included that way is left out without an error, and logback reports WARN status messages starting \"Document Type Declaration (DOCTYPE) with external file reference is\". To split a configuration over several files, use the `<include>` element instead."
+    note: "Carried from 1.1.11.1-backpatch-00005; ported onto 1.1.11; fixed at 1.1.11.1-backpatch-00005 (backpatch-logback@43d911d). Affects you if your logback configuration file has a DOCTYPE that names an external DTD or declares an external entity, for example to pull in the content of another file. Logback no longer reads external DTDs or external entities while parsing a configuration file (CVE-2024-12801): each resolves to white space, as in upstream 1.3.15 and 1.5.13. Configuration included that way is left out without an error, and logback reports WARN status messages starting \"Document Type Declaration (DOCTYPE) with external file reference is\". To split a configuration over several files, use the `<include>` element instead."
+  - cve: CVE-2025-11226
+    upstream_fix_url: https://github.com/qos-ch/logback/commit/e3aa0f440cf7a3b98f16fbb21bcea83f72be71e6
+    advisory_url: https://nvd.nist.gov/vuln/detail/CVE-2025-11226
+    patch_commit_url: https://github.com/moderne-backpatch-alliance/backpatch-logback/commit/dca4905
+    basis: adapted
+    artifacts:
+      - ch.qos.logback:logback-core
+    note: New in this release; ported onto 1.1.11; fixed at 1.1.11.1-backpatch-00006 (backpatch-logback@dca4905).
 tests:
-  commit: 43d911d81038b5e78bed83b6ead0675f50887885
+  commit: dca490515ca33346c2911d7797d4c4f5b9a37b77
   command: mvn -B -T1 -pl logback-core,logback-classic,logback-access -am -Dmaven.test.failure.ignore=true clean test
   runtime: openjdk version 1.7.0_352, Apache Maven 3.8.6
-  report: logback-core-1.1.11.1-backpatch-00005-tests.zip
-  report_sha256: 63066633e38cb5b1a102d571005ccaed827b8c740496cddbc3531838fe0b75b4
+  report: logback-core-1.1.11.1-backpatch-00006-tests.zip
+  report_sha256: a5b155151bbde39ce6875e708200d5d5a82deab789c4b687274eedd2f6a780d2
   result: pass
-  note: 1023 tests at the patch commit, 25 of them skipped by the suite, 0 failed, 0 errors. Built and tested on Zulu 7u352 (Central's 1.1.11 jars name Build-Jdk 1.7.0_17, source and target 1.6).
+  note: 1024 tests at the patch commit, 25 of them skipped by the suite, 0 failed, 0 errors. Built and tested on Zulu 7u352 (Central's 1.1.11 jars name Build-Jdk 1.7.0_17, source and target 1.6).
