@@ -1,6 +1,6 @@
 schema: osera-patch-evidence/0.1.0
 producer: moderne
-release: 1.1.11.1-backpatch-00008
+release: 1.1.11.1-backpatch-00009
 baseline: v1.1.11+backpatch.baseline
 fixes:
   - cve: CVE-2017-5929
@@ -75,12 +75,20 @@ fixes:
       - ch.qos.logback:logback-core
       - ch.qos.logback:logback-classic
       - ch.qos.logback:logback-access
-    note: New in this release; ported onto 1.1.11; fixed at 1.1.11.1-backpatch-00008 (backpatch-logback@45c1f87).
+    note: Carried from 1.1.11.1-backpatch-00008; ported onto 1.1.11; fixed at 1.1.11.1-backpatch-00008 (backpatch-logback@45c1f87).
+  - cve: CVE-2026-10532
+    upstream_fix_url: https://github.com/qos-ch/logback/commit/f7a0654c2b7e8e1c461e3d9e483e82ef969b5818
+    advisory_url: https://nvd.nist.gov/vuln/detail/CVE-2026-10532
+    patch_commit_url: https://github.com/moderne-backpatch-alliance/backpatch-logback/commit/8530c94
+    basis: adapted
+    artifacts:
+      - ch.qos.logback:logback-core
+    note: New in this release; ported onto 1.1.11; fixed at 1.1.11.1-backpatch-00009 (backpatch-logback@8530c94).
 tests:
-  commit: 45c1f877d90122a6d177c8da812d20ff3cc92338
+  commit: 8530c94ffd497fec334c3e0378620f83267b30bb
   command: mvn -B -T1 -pl logback-core,logback-classic,logback-access -am -Dmaven.test.failure.ignore=true clean test
   runtime: openjdk version 1.7.0_352, Apache Maven 3.8.6
-  report: logback-core-1.1.11.1-backpatch-00008-tests.zip
-  report_sha256: bc94bb76367a95c3521db5b3f3061be36727d535175ef513ebbc9f6f03d6d733
+  report: logback-core-1.1.11.1-backpatch-00009-tests.zip
+  report_sha256: f54184602084f86be46e588f14a29a44e7f6c189d829e3da5c97e56d3820321a
   result: pass
-  note: 1029 tests at the patch commit, 25 of them skipped by the suite, 0 failed, 0 errors. Built and tested on Zulu 7u352 (Central's 1.1.11 jars name Build-Jdk 1.7.0_17, source and target 1.6).
+  note: 1031 tests at the patch commit, 25 of them skipped by the suite, 0 failed, 0 errors. Built and tested on Zulu 7u352 (Central's 1.1.11 jars name Build-Jdk 1.7.0_17, source and target 1.6).
