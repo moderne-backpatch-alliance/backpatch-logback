@@ -1,6 +1,6 @@
 schema: osera-patch-evidence/0.1.0
 producer: moderne
-release: 1.3.16.1-backpatch-00002
+release: 1.3.16.1-backpatch-00003
 baseline: v1.3.16+backpatch.baseline
 fixes:
   - cve: CVE-2026-1225
@@ -19,12 +19,20 @@ fixes:
     artifacts:
       - ch.qos.logback:logback-core
       - ch.qos.logback:logback-classic
-    note: New in this release; ported onto 1.3.16; fixed at 1.3.16.1-backpatch-00002 (backpatch-logback@cecf152..4be97bb).
+    note: Carried from 1.3.16.1-backpatch-00002; ported onto 1.3.16; fixed at 1.3.16.1-backpatch-00002 (backpatch-logback@cecf152..4be97bb).
+  - cve: CVE-2026-10532
+    upstream_fix_url: https://github.com/qos-ch/logback/commit/f7a0654c2b7e8e1c461e3d9e483e82ef969b5818
+    advisory_url: https://nvd.nist.gov/vuln/detail/CVE-2026-10532
+    patch_commit_url: https://github.com/moderne-backpatch-alliance/backpatch-logback/compare/d287645~1...21ea3c8
+    basis: backport
+    artifacts:
+      - ch.qos.logback:logback-core
+    note: New in this release; ported onto 1.3.16; fixed at 1.3.16.1-backpatch-00003 (backpatch-logback@d287645..21ea3c8).
 tests:
-  commit: 4be97bba264c2ba71be0a61cd430f06c9821c2c7
+  commit: 21ea3c80ad5380bdeecfd5d76f31fe3482e0906c
   command: mvn -B -T1 -pl logback-core,logback-classic,logback-access,logback-core-blackbox,logback-classic-blackbox -am -Dmaven.javadoc.skip=true -Dossindex.skip=true -Dmaven.test.failure.ignore=true clean verify
   runtime: openjdk version 21 2023-09-19, Apache Maven 3.9.16
-  report: logback-core-1.3.16.1-backpatch-00002-tests.zip
-  report_sha256: 15bdaaf5e1b5c3c5e38791f28e61de411ca3dbd4426fec778d435bedc56c3830
+  report: logback-core-1.3.16.1-backpatch-00003-tests.zip
+  report_sha256: 176ed3fa09355d24416e9acef8ca021646cd276b8ac2609c634f36ddfcb191ed
   result: pass
-  note: 1009 tests at the patch commit, 48 of them skipped by the suite, 0 failed, 0 errors. 2 of 3 of CVE-2026-9828's tests fail without the fix and pass with it (HardenedObjectInputStreamJavaClassesTest#unlistedJavaLangClassIsRefused, HardenedObjectInputStreamJavaClassesTest#unlistedJavaUtilClassIsRefused). Built and tested on Zulu 21 (Central's 1.3.16 jars name Build-Jdk-Spec 21).
+  note: 1011 tests at the patch commit, 48 of them skipped by the suite, 0 failed, 0 errors. 1 of 4 of CVE-2026-10532's tests fail without the fix and pass with it (HardenedObjectInputStreamTest#resolveProxyClassRejectsDynamicProxiesWhenProxyIsWhitelisted). Built and tested on Zulu 21 (Central's 1.3.16 jars name Build-Jdk-Spec 21).
