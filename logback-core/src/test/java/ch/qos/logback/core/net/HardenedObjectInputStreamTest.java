@@ -136,6 +136,33 @@ public class HardenedObjectInputStreamTest {
         hardenedOis.close();
     }
 
+    // test written by us: the check holds on its own, also with Proxy itself whitelisted
+    @Test
+    public void resolveProxyClassRejectsDynamicProxiesWhenProxyIsWhitelisted() throws Exception {
+        ProxyInterface proxy = (ProxyInterface) Proxy.newProxyInstance(
+                getClass().getClassLoader(),
+                new Class<?>[]{ProxyInterface.class},
+                new TestInvocationHandler()
+        );
+
+        ByteArrayOutputStream bos = new ByteArrayOutputStream();
+        try (ObjectOutputStream oos = new ObjectOutputStream(bos)) {
+            oos.writeObject(proxy);
+        }
+
+        String[] whitelist = new String[]{
+                ProxyInterface.class.getName(),
+                TestInvocationHandler.class.getName(),
+                Proxy.class.getName()
+        };
+
+        ByteArrayInputStream bis = new ByteArrayInputStream(bos.toByteArray());
+        HardenedObjectInputStream hardenedOis = new HardenedObjectInputStream(context, bis, whitelist);
+
+        assertThrows(InvalidClassException.class, hardenedOis::readObject);
+        hardenedOis.close();
+    }
+
     /**
      * A marker interface for the dynamic proxy used in the resolveProxyClass test.
      */
