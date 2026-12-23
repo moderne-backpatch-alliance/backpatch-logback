@@ -1,0 +1,21 @@
+schema: osera-patch-evidence/0.1.0
+producer: moderne
+release: 1.3.16.1-backpatch-00001
+baseline: v1.3.16+backpatch.baseline
+fixes:
+  - cve: CVE-2026-1225
+    upstream_fix_url: https://github.com/qos-ch/logback/commit/d28931f3b9ede954285cd22d44e029142bba52e6
+    advisory_url: https://nvd.nist.gov/vuln/detail/CVE-2026-1225
+    patch_commit_url: https://github.com/moderne-backpatch-alliance/backpatch-logback/commit/700b378
+    basis: adapted
+    artifacts:
+      - ch.qos.logback:logback-core
+    note: New in this release; ported onto 1.3.16; fixed at 1.3.16.1-backpatch-00001 (backpatch-logback@700b378).
+tests:
+  commit: 700b378f56c3ba0cf3d5bc4dad2ed3871860f7e9
+  command: mvn -B -T1 -pl logback-core,logback-classic,logback-access,logback-core-blackbox,logback-classic-blackbox -am -Dmaven.javadoc.skip=true -Dossindex.skip=true -Dmaven.test.failure.ignore=true clean verify
+  runtime: openjdk version 21 2023-09-19, Apache Maven 3.9.16
+  report: logback-core-1.3.16.1-backpatch-00001-tests.zip
+  report_sha256: 3b0b905bebd0f286abc1a5b78013310f5cd80d99a71e0e5032e49babbff386c5
+  result: pass
+  note: 1006 tests at the patch commit, 48 of them skipped by the suite, 0 failed, 0 errors. 1 of 55 of CVE-2026-1225's tests fail without the fix and pass with it (JoranConfiguratorTest#fauxListener). Built and tested on Zulu 21 (Central's 1.3.16 jars name Build-Jdk-Spec 21).
