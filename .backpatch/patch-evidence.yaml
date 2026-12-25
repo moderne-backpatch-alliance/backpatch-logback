@@ -1,6 +1,6 @@
 schema: osera-patch-evidence/0.1.0
 producer: moderne
-release: 1.4.14.1-backpatch-00001
+release: 1.4.14.1-backpatch-00002
 baseline: v1.4.14+backpatch.baseline
 fixes:
   - cve: CVE-2024-12801
@@ -10,12 +10,22 @@ fixes:
     basis: backport
     artifacts:
       - ch.qos.logback:logback-core
-    note: New in this release; ported onto 1.4.14; fixed at 1.4.14.1-backpatch-00001 (backpatch-logback@ef5b893).
+    note: Carried from 1.4.14.1-backpatch-00001; ported onto 1.4.14; fixed at 1.4.14.1-backpatch-00001 (backpatch-logback@ef5b893).
+  - cve: CVE-2024-12798
+    upstream_fix_url: https://github.com/qos-ch/logback/commit/c17e5883845e5bc4dec49b3fe74f744e0e574a2b
+    advisory_url: https://nvd.nist.gov/vuln/detail/CVE-2024-12798
+    patch_commit_url: https://github.com/moderne-backpatch-alliance/backpatch-logback/compare/1a1f718~1...388f2b0
+    basis: backport
+    artifacts:
+      - ch.qos.logback:logback-core
+      - ch.qos.logback:logback-classic
+      - ch.qos.logback:logback-access
+    note: "New in this release; ported onto 1.4.14; fixed at 1.4.14.1-backpatch-00002 (backpatch-logback@1a1f718..388f2b0). Affects you if your Logback configuration has an `<evaluator>` with a Java `<expression>`, or your code or configuration names `JaninoEventEvaluator` or `JaninoEventEvaluatorBase`. This release removes logback's Janino-based event evaluators, as upstream did in 1.3.15: the classes `ch.qos.logback.classic.boolex.JaninoEventEvaluator`, `ch.qos.logback.access.boolex.JaninoEventEvaluator` and `ch.qos.logback.core.boolex.JaninoEventEvaluatorBase` are gone, and an `<evaluator>` inside an `EvaluatorFilter` no longer defaults to the Janino evaluator. Such an evaluator now makes configuration report an error, and the component that relies on it does not filter or trigger as before; code that references these classes no longer compiles or links. The options are an evaluator that takes no expression, such as `OnMarkerEvaluator` or `OnErrorEvaluator`, or an `EventEvaluator` of your own written in Java."
 tests:
-  commit: ef5b893b3a6a2fcb7b18e39f8673ca5e03875a81
+  commit: 388f2b052fa9e9bd83f74beafe990cb3fff94dcd
   command: mvn -B -T1 -pl logback-core,logback-classic,logback-access,logback-core-blackbox,logback-classic-blackbox -am -Dmaven.javadoc.skip=true -Dossindex.skip=true -Dmaven.test.failure.ignore=true clean test
   runtime: openjdk version 21 2023-09-19, Apache Maven 3.9.16
-  report: logback-core-1.4.14.1-backpatch-00001-tests.zip
-  report_sha256: fa55f869d52dced38e05dfe384860d07134ec72edfd6b60c43d208ed008e9dee
+  report: logback-core-1.4.14.1-backpatch-00002-tests.zip
+  report_sha256: efa9b7d416a9e0689263397d059a54200afa93238dc22b788d86e91f9c560189
   result: pass
-  note: 1027 tests at the patch commit, 48 of them skipped by the suite, 0 failed, 0 errors.
+  note: 1013 tests at the patch commit, 47 of them skipped by the suite, 0 failed, 0 errors. 2 of 2 of CVE-2024-12798's tests fail without the fix and pass with it (JaninoEventEvaluatorRemovedTest#classicJaninoEvaluatorIsGone, JaninoEventEvaluatorRemovedTest#coreJaninoEvaluatorBaseIsGone).
